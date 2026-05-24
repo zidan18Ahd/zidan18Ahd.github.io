@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zidan Ahmed — AI / ML Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf7;
+      --surface: #f2f2ee;
+      --border: #e0e0d8;
+      --text: #141414;
+      --text-muted: #565656;
+      --text-dim: #9a9a9a;
+      --orange: #c84520;
+      --orange-light: #fef1ec;
+      --teal: #1b7a60;
+      --teal-light: #eaf6f2;
+      --indigo: #4a50c8;
+      --indigo-light: #edeffe;
+      --amber: #b86e00;
+      --amber-light: #fef6e4;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --r: 4px;
+      --sh: 0 1px 4px rgba(0,0,0,0.07), 0 4px 14px rgba(0,0,0,0.05);
+      --sh-lg: 0 6px 24px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.7; }
+    a { color: var(--orange); text-decoration: none; transition: color 0.15s; }
+    a:hover { color: var(--teal); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 2.5rem; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,250,247,0.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-name { font-family: var(--serif); font-size: 16px; color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--orange); }
+
+    /* HERO */
+    #hero {
+      padding: 7.5rem 0 5.5rem;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 55% 45% at 85% 15%, rgba(200,69,32,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 55% at 15% 85%, rgba(27,122,96,0.06) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 35% at 60% 60%, rgba(74,80,200,0.04) 0%, transparent 60%),
+        var(--bg);
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 11px; color: var(--text-dim);
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.75rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .hero-eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); display: inline-block; animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
+    h1 { font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 400; line-height: 1.08; color: var(--text); margin-bottom: 1.75rem; }
+    h1 em { font-style: italic; color: var(--orange); }
+    .hero-desc { font-size: 16px; color: var(--text-muted); max-width: 520px; line-height: 1.9; margin-bottom: 2.75rem; }
+    .skills-label { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.9rem; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 2.75rem; }
+    .pill { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-muted); background: #fff; transition: all 0.15s; }
+    .pill.o { border-color: rgba(200,69,32,0.4); color: var(--orange); background: var(--orange-light); }
+    .pill.t { border-color: rgba(27,122,96,0.4); color: var(--teal); background: var(--teal-light); }
+    .pill.i { border-color: rgba(74,80,200,0.4); color: var(--indigo); background: var(--indigo-light); }
+    .pill.a { border-color: rgba(184,110,0,0.4); color: var(--amber); background: var(--amber-light); }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.07em; padding: 10px 22px; border-radius: var(--r); transition: all 0.18s; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+    .btn-primary { background: var(--orange); color: #fff; border: 1px solid var(--orange); }
+    .btn-primary:hover { background: #a8391a; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(200,69,32,0.3); }
+    .btn-teal { background: var(--teal); color: #fff; border: 1px solid var(--teal); }
+    .btn-teal:hover { background: #15614c; color:#fff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(27,122,96,0.3); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text-muted); background: #fff; }
+    .btn-ghost:hover { border-color: var(--text-muted); color: var(--text); transform: translateY(-1px); box-shadow: var(--sh); }
+
+    /* SECTIONS */
+    section { padding: 5.5rem 0; border-bottom: 1px solid var(--border); }
+    .section-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-label.o { color: var(--orange); }
+    .section-label.t { color: var(--teal); }
+    .section-label.i { color: var(--indigo); }
+    .section-label.a { color: var(--amber); }
+    h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 400; color: var(--text); margin-bottom: 2.75rem; line-height: 1.18; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 5rem; align-items: start; }
+    .about-text p { color: var(--text-muted); margin-bottom: 1.1rem; line-height: 1.9; font-size: 15.5px; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-aside-label { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem; }
+    .role-item { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
+    .role-item:first-child { border-top: 1px solid var(--border); }
+    .role-org { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .role-badge { display: inline-block; font-family: var(--mono); font-size: 9px; padding: 2px 8px; border-radius: 20px; border: 1px solid var(--teal); color: var(--teal); letter-spacing: 0.06em; background: var(--teal-light); }
+    .role-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
+
+    /* EXPERIENCE */
+    .exp-item { padding: 2.5rem 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 150px 1fr; gap: 2.5rem; }
+    .exp-item:first-child { border-top: 1px solid var(--border); }
+    .exp-period { font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.04em; line-height: 1.5; }
+    .exp-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; }
+    .exp-org { font-size: 12px; font-family: var(--mono); color: var(--orange); margin-bottom: 1rem; letter-spacing: 0.02em; }
+    .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .exp-points li { font-size: 13.5px; color: var(--text-muted); padding-left: 1.1rem; position: relative; line-height: 1.7; }
+    .exp-points li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); opacity: 0.5; }
+
+    /* PUBLICATIONS */
+    .pub-card { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 2rem 2.25rem; position: relative; box-shadow: var(--sh); transition: box-shadow 0.2s, transform 0.2s; }
+    .pub-card:hover { box-shadow: var(--sh-lg); transform: translateY(-2px); }
+    .pub-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--orange), var(--amber)); border-radius: var(--r) 0 0 var(--r); }
+    .pub-venue { font-family: var(--mono); font-size: 11px; color: var(--orange); letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+    .pub-title { font-size: 15.5px; font-weight: 500; color: var(--text); margin-bottom: 0.6rem; line-height: 1.45; }
+    .pub-authors { font-size: 12.5px; color: var(--text-muted); margin-bottom: 0.85rem; font-style: italic; }
+    .pub-authors strong { color: var(--text); font-style: normal; }
+    .pub-abstract { font-size: 13px; color: var(--text-muted); line-height: 1.75; }
+    .pub-link { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 1.25rem; font-family: var(--mono); font-size: 11px; color: var(--orange); letter-spacing: 0.06em; }
+    .pub-link:hover { color: var(--teal); }
+
+    /* PROJECTS */
+    .section-subtitle { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; margin: 2.5rem 0 1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .section-subtitle.o { color: var(--orange); }
+    .section-subtitle.t { color: var(--teal); }
+    .section-subtitle.i { color: var(--indigo); }
+    .section-subtitle::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .models-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .model-card { background: #fff; padding: 1.75rem 2rem; display: flex; flex-direction: column; text-decoration: none; transition: background 0.15s; border-top: 3px solid transparent; }
+    .model-card.c1 { border-top-color: var(--orange); }
+    .model-card.c2 { border-top-color: var(--teal); }
+    .model-card.c3 { border-top-color: var(--indigo); }
+    .model-card.c4 { border-top-color: var(--amber); }
+    .model-card.c1:hover { background: var(--orange-light); }
+    .model-card.c2:hover { background: var(--teal-light); }
+    .model-card.c3:hover { background: var(--indigo-light); }
+    .model-card.c4:hover { background: var(--amber-light); }
+    .model-number { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+    .model-name { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 0.55rem; line-height: 1.3; }
+    .model-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.7; flex: 1; margin-bottom: 1.1rem; }
+    .model-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.5rem; }
+    .model-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag { font-family: var(--mono); font-size: 9.5px; padding: 3px 8px; border-radius: 20px; background: var(--surface); color: var(--text-dim); letter-spacing: 0.04em; border: 1px solid var(--border); }
+    .model-link { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.06em; white-space: nowrap; display: flex; align-items: center; gap: 0.2rem; flex-shrink: 0; }
+    .model-card:hover .model-link { color: var(--text); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .project-card { background: #fff; padding: 1.6rem 1.8rem; display: flex; flex-direction: column; text-decoration: none; transition: background 0.15s; }
+    .project-card:hover { background: var(--surface); }
+    .project-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.65rem; }
+    .project-name { font-size: 13.5px; font-weight: 500; color: var(--text); line-height: 1.3; flex: 1; }
+    .project-arrow { color: var(--text-dim); font-size: 14px; flex-shrink: 0; margin-left: 0.5rem; transition: color 0.15s, transform 0.15s; }
+    .project-card:hover .project-arrow { color: var(--orange); transform: translate(1px,-1px); }
+    .project-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.7; flex: 1; margin-bottom: 1rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
+
+    /* BLOG */
+    .blog-list { display: flex; flex-direction: column; }
+    .blog-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; text-decoration: none; transition: opacity 0.15s; }
+    .blog-item:first-child { border-top: 1px solid var(--border); }
+    .blog-item:hover { opacity: 0.6; }
+    .blog-item-meta { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.05em; margin-bottom: 0.35rem; }
+    .blog-item-title { font-size: 14.5px; color: var(--text); font-weight: 400; line-height: 1.45; }
+    .blog-item-link { font-family: var(--mono); font-size: 11px; color: var(--orange); letter-spacing: 0.05em; white-space: nowrap; }
+
+    /* CONTACT */
+    #contact { background: linear-gradient(135deg, rgba(200,69,32,0.03) 0%, rgba(27,122,96,0.03) 50%, rgba(74,80,200,0.03) 100%); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-headline { font-family: var(--serif); font-size: 2.1rem; line-height: 1.25; color: var(--text); margin-bottom: 1.25rem; }
+    .contact-headline em { font-style: italic; color: var(--orange); }
+    .contact-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 2rem; line-height: 1.8; }
+    .contact-links { list-style: none; display: flex; flex-direction: column; }
+    .contact-row { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .contact-row:first-child { border-top: 1px solid var(--border); }
+    .contact-key { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.06em; width: 68px; flex-shrink: 0; }
+    .contact-val { color: var(--text-muted); }
+    .contact-val a { color: var(--text-muted); }
+    .contact-val a:hover { color: var(--orange); }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--text); color: var(--bg); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; padding: 12px 20px; border-radius: var(--r); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); z-index: 999; pointer-events: none; }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* FOOTER */
+    footer { padding: 2.5rem 0; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; padding: 0 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.06em; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.06em; }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .container, .nav-inner, .footer-inner { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid, .contact-grid, .exp-item { grid-template-columns: 1fr; gap: 1.5rem; }
+      .models-grid { grid-template-columns: 1fr; }
+      .blog-item { grid-template-columns: 1fr; }
+      .blog-item-link { display: none; }
+      h1 { font-size: 2.5rem; }
+      .footer-inner { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow { animation: fadeUp 0.5s ease both; }
+    h1 { animation: fadeUp 0.55s 0.08s ease both; }
+    .hero-desc { animation: fadeUp 0.55s 0.15s ease both; }
+    .hero-pills { animation: fadeUp 0.55s 0.22s ease both; }
+    .hero-links { animation: fadeUp 0.55s 0.28s ease both; }
+  </style>
+</head>
+<body>
+
+  <div id="toast"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-name">Zidan Ahmed</span>
+      <ul class="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#publications">publications</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#writing">writing</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        AI / ML Researcher &nbsp;·&nbsp; Open to full-time roles
+      </div>
+      <h1>Zidan Ahmed<br><em>LLM inference &amp;<br>model internals</em></h1>
+      <p class="hero-desc">
+        Electrical Engineering graduate from NIT Silchar. I work on efficient LLM inference,
+        self-supervised learning, and agentic systems — building models from scratch
+        to understand how they actually work.
+      </p>
+      <div class="skills-label">research focus &amp; skills</div>
+      <div class="hero-pills">
+        <span class="pill o">LLM inference</span>
+        <span class="pill o">contrastive decoding</span>
+        <span class="pill o">KV-cache optimisation</span>
+        <span class="pill o">speculative decoding</span>
+        <span class="pill t">mechanistic interpretability</span>
+        <span class="pill t">self-supervised learning</span>
+        <span class="pill t">masked autoencoders</span>
+        <span class="pill t">multimodal reasoning</span>
+        <span class="pill i">agentic AI</span>
+        <span class="pill i">RAG</span>
+        <span class="pill i">chain-of-thought</span>
+        <span class="pill i">test-time compute</span>
+        <span class="pill a">LoRA / PEFT</span>
+        <span class="pill a">RLHF / DPO</span>
+        <span class="pill a">flash attention</span>
+        <span class="pill a">vision-language models</span>
+        <span class="pill">PyTorch</span>
+        <span class="pill">transformers</span>
+        <span class="pill">model internals</span>
+      </div>
+      <div class="hero-links">
+        <a href="https://github.com/zidan18Ahd" target="_blank" class="btn btn-primary">github ↗</a>
+        <a href="https://www.linkedin.com/in/zidan-ahmed/" target="_blank" class="btn btn-teal">linkedin ↗</a>
+        <a href="https://medium.com/@zidan18za" target="_blank" class="btn btn-ghost">medium</a>
+        <button class="btn btn-ghost" onclick="copyEmail()">copy email</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label t">about</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I recently graduated from <strong>NIT Silchar</strong> in Electrical Engineering and am actively
+            seeking full-time AI and ML research or engineering roles. I was shortlisted for
+            <strong>Amazon ML Summer School 2025</strong> among top applicants nationally.
+          </p>
+          <p>
+            My deepest interest is in understanding how language models work <em>internally</em>: what
+            attention patterns reveal about how information flows, at which layer a model actually commits
+            to an answer, and how to cut compute without sacrificing output quality. I build
+            <strong>transformers from scratch in PyTorch</strong> so I can probe every weight, every head,
+            and every residual stream directly.
+          </p>
+          <p>
+            I am currently doing two active research internships. At <strong>Duke University</strong>, I am
+            building WaveMAE, a wavelet-guided masked autoencoder for non-stationary wearable signals,
+            replacing FFT-based masking with energy-guided DWT to better capture time-frequency structure.
+            At <strong>Carnegie Mellon University</strong>, I am working on single-stage set-difference
+            captioning using contrastive decoding on vision-language models, evaluated on VisDiffBench.
+          </p>
+          <p>
+            Previously, at <strong>AIISC, University of South Carolina</strong>, I built QuickSilver, a
+            runtime LLM optimisation framework combining token halting, KV-cache skipping, contextual
+            token fusion, and adaptive Matryoshka quantisation. The work led to an arXiv preprint and ACL
+            submission. Before that, at <strong>NIT Silchar</strong>, I designed ReAct-style tool-augmented
+            agents and built a retrieval-augmented pipeline for mid-reasoning knowledge lookup. Earlier, at
+            <strong>Zummit Infolabs</strong>, I built an anomaly detection system for structural
+            bioinformatics data that found 73 anomalies across 1,167 bead pairs, integrated into live
+            researcher dashboards.
+          </p>
+          <p>
+            I find the failure modes of agents as instructive as their successes, and I am drawn to
+            problems where efficiency and understanding go hand in hand.
+          </p>
+        </div>
+        <div>
+          <div class="about-aside-label">currently working with</div>
+          <div>
+            <div class="role-item">
+              <div class="role-org">Duke University <span class="role-badge">active</span></div>
+              <div class="role-desc">Building WaveMAE, a wavelet-guided masked autoencoder replacing FFT-based masking with energy-guided DWT for time-frequency localisation in non-stationary wearable signals.</div>
+            </div>
+            <div class="role-item">
+              <div class="role-org">Carnegie Mellon University <span class="role-badge">active</span></div>
+              <div class="role-desc">Single-stage set-difference captioning via contrastive decoding on VLMs — describing what distinguishes one image set from another, evaluated on VisDiffBench (CVPR 2024).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-label o">experience</div>
+      <h2>Where I have worked</h2>
+
+      <div class="exp-item">
+        <div><div class="exp-period">2026<br>present</div></div>
+        <div>
+          <div class="exp-title">Research Intern</div>
+          <div class="exp-org">Duke University · Remote</div>
+          <ul class="exp-points">
+            <li>Building WaveMAE, a wavelet-guided masked autoencoder for non-stationary wearable signals, replacing random and FFT-based masking with energy-guided DWT masking to capture joint time-frequency structure.</li>
+            <li>Evaluating on UCI HAR, WISDM, and PAMAP2 against SimCLR, TF-C, and CPC baselines under 10% and 100% label regimes.</li>
+            <li>Investigating cross-scale data leakage in DWT masking and implementing tube-masking and contrastive loss injection as architectural fixes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div><div class="exp-period">2026<br>present</div></div>
+        <div>
+          <div class="exp-title">Research Intern</div>
+          <div class="exp-org">Carnegie Mellon University · Remote</div>
+          <ul class="exp-points">
+            <li>Multi-image contrastive decoding for set-difference captioning, adapting DExperts-style token-level contrast to vision-language models operating over image sets.</li>
+            <li>Achieved consistent gains over baseline on VisDiffBench (CVPR 2024) using differential CLIPScore; building an offline Llama-based evaluator to replace paid GPT-4 evaluation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div><div class="exp-period">Jan 2025<br>Sep 2025</div></div>
+        <div>
+          <div class="exp-title">Undergraduate Research Fellow</div>
+          <div class="exp-org">NIT Silchar · Agentic AI & Multimodal Systems</div>
+          <ul class="exp-points">
+            <li>Designed tool-augmented LLM agents using ReAct and function-calling frameworks; studied multi-step reasoning and failure modes on open-domain tasks.</li>
+            <li>Built a multimodal QA pipeline integrating vision encoders with language models for grounded image-text responses without task-specific fine-tuning.</li>
+            <li>Prototyped a retrieval-augmented agent that queries external knowledge bases mid-reasoning; findings went into an internal technical report.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div><div class="exp-period">Sep 2024<br>May 2025</div></div>
+        <div>
+          <div class="exp-title">AI Research Intern</div>
+          <div class="exp-org">AIISC, University of South Carolina · Remote</div>
+          <ul class="exp-points">
+            <li>Built QuickSilver, a runtime LLM optimisation framework combining token halting, KV skipping, and contextual token fusion with no retraining required.</li>
+            <li>Collaborated with PhD researchers on model compression and adaptive quantisation; contributed to an ACL submission and arXiv preprint (arXiv:2506.22396).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div><div class="exp-period">Jul 2024<br>Oct 2024</div></div>
+        <div>
+          <div class="exp-title">Machine Learning Intern</div>
+          <div class="exp-org">Zummit Infolabs · Remote</div>
+          <ul class="exp-points">
+            <li>Built an Isolation Forest anomaly detection system analysing 1,167 bead pairs across 15 protein variants in structural bioinformatics data.</li>
+            <li>Detected 73 structural anomalies using K-Means clustering and contact map analysis; pipeline integrated into production dashboards used by wet-lab researchers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="container">
+      <div class="section-label a">publications</div>
+      <h2>Research output</h2>
+      <div class="pub-card">
+        <div class="pub-venue">arXiv · 2506.22396 · Submitted to ACL 2026</div>
+        <div class="pub-title">QuickSilver: Speeding up LLM Inference through Dynamic Token Halting, KV Skipping, Contextual Token Fusion, and Adaptive Matryoshka Quantization</div>
+        <div class="pub-authors">
+          <strong>Ahmed, Z.</strong>, Guru, A. K., Khanna, D., Sridhar, S. S., Bahirwani, R., Malhotra, M., Jain, V., Chadha, A., Ghosh, K., Das, A.
+        </div>
+        <div class="pub-abstract">
+          A modular, token-level framework for LLM inference efficiency operating on frozen models without architectural changes. Combines four runtime mechanisms — dynamic token halting, KV cache skipping, contextual token fusion, and adaptive Matryoshka quantisation — to reduce compute while preserving output quality across diverse benchmarks.
+        </div>
+        <a class="pub-link" href="https://arxiv.org/abs/2506.22396" target="_blank" rel="noopener">arXiv:2506.22396 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label i">projects</div>
+      <h2>Things I have built</h2>
+
+      <div class="section-subtitle o">models from scratch</div>
+      <div class="models-grid">
+        <a class="model-card c1" href="https://github.com/zidan18Ahd/Smallgpt" target="_blank" rel="noopener">
+          <div class="model-number">01 · SmallGPT</div>
+          <div class="model-name">SmallGPT — Compact GPT from Scratch</div>
+          <div class="model-desc">A small, fully self-implemented GPT trained end-to-end in PyTorch. Built to understand pretraining dynamics, tokenisation, and how autoregressive models learn structure from raw text at a compact, inspectable scale.</div>
+          <div class="model-footer">
+            <div class="model-tags"><span class="tag">GPT</span><span class="tag">pretraining</span><span class="tag">PyTorch</span></div>
+            <span class="model-link">view repo ↗</span>
+          </div>
+        </a>
+
+        <a class="model-card c2" href="https://github.com/zidan18Ahd/ML-Models-from-scratch/tree/main/Decoder" target="_blank" rel="noopener">
+          <div class="model-number">02 · ML-Models</div>
+          <div class="model-name">Decoder-Only Language Model</div>
+          <div class="model-desc">A decoder-only transformer built from scratch: causal self-attention, token embeddings, positional encoding. Built to study how autoregressive generation works at the layer level, one forward pass at a time.</div>
+          <div class="model-footer">
+            <div class="model-tags"><span class="tag">causal LM</span><span class="tag">attention</span><span class="tag">PyTorch</span></div>
+            <span class="model-link">view code ↗</span>
+          </div>
+        </a>
+
+        <a class="model-card c3" href="https://github.com/zidan18Ahd/ML-Models-from-scratch/tree/main/Llama" target="_blank" rel="noopener">
+          <div class="model-number">03 · ML-Models</div>
+          <div class="model-name">LLaMA-Style Model</div>
+          <div class="model-desc">Minimal LLaMA-inspired implementation with RoPE positional encoding, RMSNorm, SwiGLU activations, and grouped-query attention. Built to study how each architectural choice affects training dynamics and learned representations.</div>
+          <div class="model-footer">
+            <div class="model-tags"><span class="tag">RoPE</span><span class="tag">RMSNorm</span><span class="tag">SwiGLU</span><span class="tag">GQA</span></div>
+            <span class="model-link">view code ↗</span>
+          </div>
+        </a>
+
+        <a class="model-card c4" href="https://github.com/zidan18Ahd/ML-Models-from-scratch/tree/main/Vision%20Transformer" target="_blank" rel="noopener">
+          <div class="model-number">04 · ML-Models</div>
+          <div class="model-name">Vision Transformer (ViT)</div>
+          <div class="model-desc">Patch-based ViT implemented from scratch: multi-head self-attention over image patches, learnable positional embeddings, and CLS token pooling. Studies how attention mechanisms differ between vision and language modalities.</div>
+          <div class="model-footer">
+            <div class="model-tags"><span class="tag">ViT</span><span class="tag">patch embeddings</span><span class="tag">MHSA</span></div>
+            <span class="model-link">view code ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="section-subtitle t" style="margin-top:2.5rem;">research &amp; applied</div>
+      <div class="projects-grid">
+        <a class="project-card" href="https://github.com/zidan18Ahd?tab=repositories" target="_blank" rel="noopener">
+          <div class="project-card-top">
+            <div class="project-name">Research Paper RAG Assistant</div>
+            <span class="project-arrow">↗</span>
+          </div>
+          <div class="project-desc">RAG-based QA system for research papers. Sentence Transformers for dense retrieval, FAISS for nearest-neighbour search, LLaMA via OpenRouter for context-grounded answers with inline source attribution. Built with Streamlit.</div>
+          <div class="project-tags"><span class="tag">RAG</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Streamlit</span></div>
+        </a>
+
+        <a class="project-card" href="https://github.com/zidan18Ahd?tab=repositories" target="_blank" rel="noopener">
+          <div class="project-card-top">
+            <div class="project-name">Twitter Sentiment Analysis at Scale</div>
+            <span class="project-arrow">↗</span>
+          </div>
+          <div class="project-desc">Trained and benchmarked GRU, TextCNN, and DistilBERT on Sentiment140 (1.6M tweets). Analysed transformer baseline gaps under constrained fine-tuning with an end-to-end NLP pipeline from tokenisation to evaluation.</div>
+          <div class="project-tags"><span class="tag">NLP</span><span class="tag">DistilBERT</span><span class="tag">GRU</span><span class="tag">PyTorch</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="container">
+      <div class="section-label t">writing</div>
+      <h2>From the blog</h2>
+      <div id="blog-container">
+        <p style="font-family:var(--mono);font-size:12px;color:var(--text-dim);padding:1.5rem 0;">loading from medium…</p>
+      </div>
+      <div style="margin-top:2.25rem;">
+        <a href="https://medium.com/@zidan18za" target="_blank" class="btn btn-ghost">all articles on medium ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label o">contact</div>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-headline">Open to research<br>and <em>full-time</em><br>AI / ML roles.</div>
+          <p class="contact-sub">If you are working on efficient LLMs, model internals, agentic systems, or multimodal reasoning and want to talk, reach out. I respond to everything.</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="copyEmail()">copy email ↗</button>
+            <a href="https://www.linkedin.com/in/zidan-ahmed/" target="_blank" class="btn btn-teal">linkedin ↗</a>
+          </div>
+          <p style="margin-top:1rem;font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;">zidan18za@gmail.com</p>
+        </div>
+        <ul class="contact-links">
+          <li class="contact-row">
+            <span class="contact-key">email</span>
+            <span class="contact-val"><a href="mailto:zidan18za@gmail.com">zidan18za@gmail.com</a></span>
+          </li>
+          <li class="contact-row">
+            <span class="contact-key">github</span>
+            <span class="contact-val"><a href="https://github.com/zidan18Ahd" target="_blank">github.com/zidan18Ahd</a></span>
+          </li>
+          <li class="contact-row">
+            <span class="contact-key">paper</span>
+            <span class="contact-val"><a href="https://arxiv.org/abs/2506.22396" target="_blank">arXiv:2506.22396</a></span>
+          </li>
+          <li class="contact-row">
+            <span class="contact-key">medium</span>
+            <span class="contact-val"><a href="https://medium.com/@zidan18za" target="_blank">@zidan18za</a></span>
+          </li>
+          <li class="contact-row">
+            <span class="contact-key">linkedin</span>
+            <span class="contact-val"><a href="https://www.linkedin.com/in/zidan-ahmed/" target="_blank">in/zidan-ahmed</a></span>
+          </li>
+          <li class="contact-row">
+            <span class="contact-key">location</span>
+            <span class="contact-val">Guwahati, Assam, India</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Zidan Ahmed</span>
+      <div class="footer-links">
+        <a href="https://github.com/zidan18Ahd" target="_blank">github</a>
+        <a href="https://arxiv.org/abs/2506.22396" target="_blank">arXiv</a>
+        <a href="https://medium.com/@zidan18za" target="_blank">medium</a>
+        <a href="mailto:zidan18za@gmail.com">email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyEmail() {
+      const email = 'zidan18za@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => toast('email copied ✓'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email; ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast('email copied ✓');
+      }
+    }
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    async function loadMediumPosts() {
+      const container = document.getElementById('blog-container');
+      const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://medium.com/feed/@zidan18za') + '&count=6';
+      const fallback = [
+        { title: "I Benchmarked 3 Bandit Algorithms for 2,000 Steps. The Textbook Winner Lost.", date: "May 2026", link: "https://medium.com/@zidan18za/i-benchmarked-3-bandit-algorithms-for-2-000-steps-the-textbook-winner-lost-f3b4fe70343c" },
+        { title: "You Typed Three Random Words. The App Found Exactly What You Wanted. What's Going On?", date: "May 2026", link: "https://medium.com/@zidan18za/you-typed-three-random-words-the-app-found-exactly-what-you-wanted-whats-going-on-b1f79bd479fe" },
+        { title: "What If Your AI Agent Could Sleep?", date: "May 2026", link: "https://medium.com/@zidan18za/what-if-your-ai-agent-could-sleep-c84a993321f5" },
+        { title: "Why Your LLM Is Obsessed With the First Word (And How to Fix It)", date: "Apr 2026", link: "https://medium.com/@zidan18za/why-your-llm-is-obsessed-with-the-first-word-and-how-to-fix-it-18721cf73c1e" },
+        { title: "I ran a simple experiment to see at which layer GPT-2 actually decides the answer", date: "Mar 2026", link: "https://medium.com/@zidan18za/i-ran-a-simple-experiment-to-see-at-which-layer-gpt-2-actually-decides-the-answer-240ab52ef3bc" }
+      ];
+      function render(items) {
+        return '<div class="blog-list">' + items.map(p => `
+          <a class="blog-item" href="${p.link}" target="_blank" rel="noopener">
+            <div>
+              <div class="blog-item-meta">${p.date}</div>
+              <div class="blog-item-title">${p.title}</div>
+            </div>
+            <span class="blog-item-link">read ↗</span>
+          </a>`).join('') + '</div>';
+      }
+      try {
+        const r = await fetch(apiUrl);
+        const data = await r.json();
+        if (!data.items || !data.items.length) throw new Error();
+        container.innerHTML = render(data.items.map(i => ({
+          title: i.title,
+          date: new Date(i.pubDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+          link: i.link
+        })));
+      } catch { container.innerHTML = render(fallback); }
+    }
+    loadMediumPosts();
+  </script>
+</body>
+</html>
